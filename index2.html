@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teashop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Castoro+Titling&display=swap" rel="stylesheet">
+
+<style>
+.castoro-titling-regular {
+  font-family: "Castoro Titling", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.navbar{
+    background-color: rgb(80, 29, 29);
+    color: white;
+    position: sticky;
+    top: 0px;
+    z-index: 999;
+}
+ul,li{
+    display: flex;
+    flex-wrap: wrap;
+    padding: 5px;
+    margin-right: 10px;
+}
+li:hover{
+    cursor: pointer;
+    color: cadetblue;
+    transform: scale(1.2);
+}
+.footer{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 75px;
+    background-color:goldenrod;
+    color: white;
+    padding: 15px;
+    
+}
+h1{
+     font-family: "Castoro Titling", serif;
+  font-weight: 800;
+  font-style: normal;
+ }
+
+footer:hover{
+    cursor: pointer;
+p:hover{
+    color: black;
+}    
+}
+@media(max-width:480px){
+  .footer{
+    flex-direction: column;
+    text-align: center;
+    
+  }
+}
+
+
+
+
+
+/* Order Form Container */
+.order-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  font-family: 'Poppins', sans-serif;
+}
+
+.order-container h2 {
+  color: #4a2c11; /* Deep Tea Brown */
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.order-container p {
+  text-align: center;
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+/* Form Fields */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #d4a359; /* Gold accent */
+}
+
+/* Row for Quantity & Sugar */
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Checkbox Styles */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.checkbox-group label {
+  font-weight: normal;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  background-color: #4a2c11;
+  color: #ffffff;
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #6b3e18;
+}
+
+
+</style>
+
+</head>
+<body>
+    
+    <div class="navbar">
+        <h1 style="margin-left: 5px;">TeaPoint</h1>
+        <nav>
+            <ul>
+            <li>Home</li>
+            <li>Menu</li>
+            <li>About Us</li>
+            <li>Contact</li>
+            </ul>
+        </nav>
+    </div>
+
+
+
+
+<a href="index.html" class="btn btn-primary"  style="margin: 15px;">Go back</a>
+
+
+
+<div class="order-container">
+  <h2>Order Your Snacks & Tea ☕</h2>
+  <p>Fill out the details & Confirm your Orders</p>
+
+  <form>
+    
+    
+    <div class="form-group">
+      <label for="name">Full Name:</label>
+      <input type="text"  name="name" placeholder="Enter your name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number:</label>
+      <input type="tel"  name="phone" placeholder="Enter your phone number" required>
+    </div>
+
+    
+    <div class="form-group">
+      <label for="tea-type">Select Your Tea:</label>
+      <select id="tea-type" name="tea-type" required>
+        <option value="" disabled selected>Choose ur fav...</option>
+        <option value="masala-chai">Masala Chai</option>
+        <option value="ginger-tea">Ginger Tea</option>
+        <option value="cardamom-tea">Elaichi / Cardamom Tea</option>
+        <option value="green-tea">Organic Green Tea</option>
+        <option value="black-tea">Classic Black Tea</option>
+        <option value="3roses-special">3Roses Special</option>
+      </select>
+    </div>
+
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="quantity">Quantity (Cups):</label>
+        <input type="number"name="quantity"  value="1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="sugar">Sugar Level</label>
+        <select id="sugar" name="sugar">
+          <option value="normal">Normal Sugar</option>
+          <option value="less">Less Sugar</option>
+          <option value="no-sugar">No Sugar (Sugar Free)</option>
+          <option value="jaggery">Nattu Sakkarai</option>
+        </select>
+      </div>
+    </div>
+
+    
+    <div class="form-group">
+      <label>Add Snacks (Optional):</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="snacks[]" value="biscuits"> Biscuits</label>
+        <label><input type="checkbox" name="snacks[]" value="mixture"> Mixture</label>
+        <label><input type="checkbox" name="snacks[]" value="gulab-jamun"> Gulab Jamun</label>
+        <label><input type="checkbox" name="snacks[]" value="peanuts"> Roasted Peanuts</label>
+      </div>
+    </div>
+
+    
+    <div class="form-group">
+      <label for="address">Delivery Address</label>
+      <textarea id="address" name="address" rows="3" placeholder="Door No, Street, Landmark..."></textarea>
+    </div>
+
+    
+    <button type="submit" class="submit-btn">Place Tea Order ☕</button>
+
+  </form>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="footer" style="height: auto; padding-top: 10px;">
+    
+<img src="teafoot1.png" class="img-fluid">
+
+    <div>
+      <h3 style="color: white;">Contact Us</h3>
+      <p>Home Customers</p>
+      <p>1800 108 4749</p>
+      <hr style="color: white;">
+      <p>Emergency Order</p>
+      <p>1800 108 4746</p>
+      <hr style="color: white;">
+      <p> Contact team</p>
+      <p>1800 258 7170</p>
+</div>
+
+      <div>
+        <h3 style="color: white;">Our location</h3>
+        <p>K.K nagar </p>
+        <p>Madurai</p>
+        <p>626003</p>
+        <hr color="white">
+        <h3 style="color: white;">Snacks</h3>
+        <p>Biscuts</p>
+        <p>Micture</p>
+        <p>Globjam</p>
+        <p>peanut</p>
+        
+      </div>
+      <div>
+        <h3 style="color:white;">Customer Service</h3>
+        <p>Privacy Policy</p>
+        <p>Customer happiness</p>
+        <p>3Roses tea</p>
+        <p>Tastable</p>
+        <p>Quaries</p>
+        <p>Track your order</p>
+        <p>Return Policy</p>
+        <p>Delivery</p>
+      </div>
+        
+      <div>
+        <h3 style="color:white;">Sales</h3>
+        <p>+919363820001</p>
+        <p>info@teapoint@gmail.com</p>
+        <p>Mon To Sun:10:00AM To 09:00PM</p>
+        <hr style="color: white;">
+        <h3  style="color: white;">Follow Us On</h3>
+        <p>Instagram(@tea point.2024)</p>
+        <p>Facebook(Teapoint)</p>
+        <p>Facebook(tea point.channel)</p>
+      </div>
+ 
+
+  </footer>
+ 
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>    
+</body>
+</html>    
